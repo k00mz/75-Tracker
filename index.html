@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>75 Soft Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>75 Soft Tracker</h1>
+        <p class="subtitle" id="currentDateDisplay">Loading date...</p>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-text" id="progressText">Day 0 of 75</div>
+    </div>
+
+    <div class="card" id="inputCard">
+        <div class="day-header">
+            <h2 id="dayTitle">Day 1</h2>
+            <span style="font-size:0.9rem; color:#888;">Tap to complete</span>
+        </div>
+
+        <div class="task-list">
+            <div class="task-item" onclick="toggleTask('diet')">
+                <div class="checkbox" id="check-diet"></div>
+                <div>
+                    <strong>Eat Well</strong><br>
+                    <small>Clean food + Alcohol only socially</small>
+                </div>
+            </div>
+
+            <div class="task-item" onclick="toggleTask('workout')">
+                <div class="checkbox" id="check-workout"></div>
+                <div>
+                    <strong>45m Train</strong><br>
+                    <small>Workout or Active Recovery</small>
+                </div>
+            </div>
+
+            <div class="task-item" onclick="toggleTask('water')">
+                <div class="checkbox" id="check-water"></div>
+                <div>
+                    <strong>Hydrate</strong><br>
+                    <small>Drink 3 Liters of water</small>
+                </div>
+            </div>
+
+            <div class="task-item" onclick="toggleTask('read')">
+                <div class="checkbox" id="check-read"></div>
+                <div>
+                    <strong>Read</strong><br>
+                    <small>10 Pages of a book</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-finish" onclick="finishDay()">End Day & Save</button>
+        </div>
+    </div>
+
+    <div class="controls" style="width:100%">
+        <button class="btn-export" onclick="exportToCSV()">Download CSV (for Sheets)</button>
+    </div>
+
+    <div class="history-section">
+        <h3>History</h3>
+        <table id="historyTable">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody">
+                </tbody>
+        </table>
+    </div>
+
+    <button class="btn-reset" onclick="hardReset()">Reset All Progress</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
